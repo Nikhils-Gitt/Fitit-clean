@@ -16,8 +16,8 @@ const Auth = () => {
     email: "",
     password: "",
     confirmPassword: "",
-    phoneNumber: "",
-    gender: ""
+    phoneNumber: ""
+    // gender: ""
   });
 
   const handleChange = (e) => {
@@ -115,7 +115,7 @@ const Auth = () => {
               required
               className="w-full border px-4 py-3 rounded-lg pr-10"
             />
-            <select name="gender"
+            {/* <select name="gender"
             value={formData.gender}
             onChange={handleChange}
             required
@@ -127,7 +127,7 @@ const Auth = () => {
                 <option value="other">Other</option>
               
 
-             </select>
+             </select> */}
 
             <button
               type="button"

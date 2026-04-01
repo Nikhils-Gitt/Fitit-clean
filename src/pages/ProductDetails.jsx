@@ -1,94 +1,211 @@
-import React from "react";
-import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 
-const ProductDetails = () => {
+const product = {
+  productName: "Denim Jacket",
+  description:
+    "Stylish denim jacket perfect for casual outings and daily wear.",
+  variants: [
+    {
+      size: "S",
+      color: "Black",
+      price: 599,
+      stock: 15,
+      images: [
+        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea",
+        "https://images.unsplash.com/photo-1520975928316-56f6d1b24b0f"
+      ]
+    },
+    {
+      size: "M",
+      color: "Black",
+      price: 599,
+      stock: 20,
+      images: [
+        "https://images.unsplash.com/photo-1591047139829-d91aecb6caea",
+        "https://images.unsplash.com/photo-1611312449412-6cefac5dc3e4"
+      ]
+    },
+    {
+      size: "L",
+      color: "Blue",
+      price: 649,
+      stock: 10,
+      images: [
+        "https://images.unsplash.com/photo-1544441893-675973e31985",
+        "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c"
+      ]
+    },
+    {
+      size: "XL",
+      color: "Gray",
+      price: 699,
+      stock: 8,
+      images: [
+        "https://images.unsplash.com/photo-1520975928316-56f6d1b24b0f",
+        "https://images.unsplash.com/photo-1593032465171-8a3f07d1c5f9"
+      ]
+    }
+  ]
+};
 
-  const navigate = useNavigate();
+export default function SingleProduct() {
 
-  // Temporary dummy product
-  const product = {
-    id: 1,
-    name: "Black Oversized T-Shirt",
-    price: 499,
-    image: "https://picsum.photos/600/600",
-    description:
-      "Premium oversized t-shirt made from soft cotton fabric. Designed for comfort and modern streetwear style. Perfect for casual wear.",
-    category: "Men",
+  const [selectedVariant, setSelectedVariant] = useState(product.variants[0]);
+  const [mainImage, setMainImage] = useState(product.variants[0].images[0]);
+  const [quantity, setQuantity] = useState(1);
+
+  const sizes = [...new Set(product.variants.map(v => v.size))];
+  const colors = [...new Set(product.variants.map(v => v.color))];
+
+  const handleSizeChange = (size) => {
+    const variant = product.variants.find(v => v.size === size);
+    setSelectedVariant(variant);
+    setMainImage(variant.images[0]);
+  };
+
+  const handleColorChange = (color) => {
+    const variant = product.variants.find(v => v.color === color);
+    setSelectedVariant(variant);
+    setMainImage(variant.images[0]);
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 py-10 px-4">
+    <div className="max-w-6xl mx-auto p-6">
 
-      {/* Back button */}
-      <button
-        onClick={() => navigate(-1)}
-        className="mb-6 flex items-center gap-2 text-gray-600 hover:text-black font-medium"
-      >
-        ← Back to Products
-      </button>
+      <div className="grid md:grid-cols-2 gap-10">
 
-      {/* Main container */}
-      <div className="max-w-6xl mx-auto bg-white rounded-2xl shadow-lg overflow-hidden grid md:grid-cols-2">
+        {/* IMAGE SECTION */}
 
-        {/* Left: Image */}
-        <div className="bg-gray-50 flex items-center justify-center p-8">
+        <div>
+
           <img
-            src={product.image}
-            alt={product.name}
-            className="rounded-xl shadow-md hover:scale-105 transition duration-300"
+            src={mainImage}
+            className="w-full h-[450px] object-cover rounded-xl"
           />
+
+          <div className="flex gap-3 mt-4">
+            {selectedVariant.images.map((img, i) => (
+              <img
+                key={i}
+                src={img}
+                onClick={() => setMainImage(img)}
+                className="w-20 h-20 object-cover rounded-lg cursor-pointer border"
+              />
+            ))}
+          </div>
+
         </div>
 
-        {/* Right: Details */}
-        <div className="p-8 flex flex-col justify-between">
 
-          <div>
+        {/* PRODUCT INFO */}
 
-            {/* Category */}
-            <p className="text-sm text-gray-500 mb-2">
-              FIT.IT / {product.category}
-            </p>
+        <div>
 
-            {/* Name */}
-            <h1 className="text-3xl font-bold text-gray-800 mb-3">
-              {product.name}
-            </h1>
+          <h1 className="text-3xl font-bold">
+            {product.productName}
+          </h1>
 
-            {/* Price */}
-            <p className="text-2xl font-semibold text-green-600 mb-4">
-              ₹{product.price}
-            </p>
+          <p className="text-gray-500 mt-2">
+            {product.description}
+          </p>
 
-            {/* Description */}
-            <p className="text-gray-600 leading-relaxed mb-6">
-              {product.description}
-            </p>
+          <p className="text-2xl font-semibold mt-4">
+            ₹{selectedVariant.price}
+          </p>
 
-            {/* Size selector */}
-            <div className="mb-6">
-              <p className="font-medium mb-2">Select Size</p>
-              <div className="flex gap-3">
-                {["S", "M", "L", "XL"].map((size) => (
-                  <button
-                    key={size}
-                    className="border px-4 py-2 rounded-lg hover:bg-black hover:text-white transition"
-                  >
-                    {size}
-                  </button>
-                ))}
-              </div>
+
+          {/* SIZE SELECTOR */}
+
+          <div className="mt-6">
+
+            <h3 className="font-semibold mb-2">Select Size</h3>
+
+            <div className="flex gap-3">
+
+              {sizes.map(size => (
+                <button
+                  key={size}
+                  onClick={() => handleSizeChange(size)}
+                  className={`px-4 py-2 border rounded-lg 
+                  ${selectedVariant.size === size ? "bg-black text-white" : ""}`}
+                >
+                  {size}
+                </button>
+              ))}
+
             </div>
 
           </div>
 
-          {/* Buttons */}
-          <div className="flex gap-4">
 
-            <button className="flex-1 bg-black text-white py-3 rounded-lg font-medium hover:bg-gray-800 transition">
-              Add to Cart
+          {/* COLOR SELECTOR */}
+
+          <div className="mt-6">
+
+            <h3 className="font-semibold mb-2">Select Color</h3>
+
+            <div className="flex gap-3">
+
+              {colors.map(color => (
+                <button
+                  key={color}
+                  onClick={() => handleColorChange(color)}
+                  className={`px-4 py-2 border rounded-lg 
+                  ${selectedVariant.color === color ? "bg-black text-white" : ""}`}
+                >
+                  {color}
+                </button>
+              ))}
+
+            </div>
+
+          </div>
+
+
+          {/* QUANTITY */}
+
+          <div className="mt-6">
+
+            <h3 className="font-semibold mb-2">Quantity</h3>
+
+            <div className="flex items-center gap-4">
+
+              <button
+                onClick={() => setQuantity(quantity - 1)}
+                disabled={quantity <= 1}
+                className="px-3 py-1 border rounded"
+              >
+                -
+              </button>
+
+              <span>{quantity}</span>
+
+              <button
+                onClick={() => setQuantity(quantity + 1)}
+                disabled={quantity >= selectedVariant.stock}
+                className="px-3 py-1 border rounded"
+              >
+                +
+              </button>
+
+            </div>
+
+            <p className="text-sm text-gray-500 mt-2">
+              Only {selectedVariant.stock} items left
+            </p>
+
+          </div>
+
+
+          {/* BUTTONS */}
+
+          <div className="mt-8 flex gap-4">
+
+            <button className="bg-black text-white px-6 py-3 rounded-xl hover:bg-gray-800">
+              Add To Cart
             </button>
 
-            <button className="flex-1 border border-black py-3 rounded-lg font-medium hover:bg-gray-100 transition">
+            <button className="border px-6 py-3 rounded-xl hover:bg-gray-100">
               Buy Now
             </button>
 
@@ -98,8 +215,21 @@ const ProductDetails = () => {
 
       </div>
 
+
+      {/* DESCRIPTION */}
+
+      <div className="mt-16">
+
+        <h2 className="text-2xl font-semibold mb-4">
+          Product Description
+        </h2>
+
+        <p className="text-gray-600">
+          {product.description}
+        </p>
+
+      </div>
+
     </div>
   );
-};
-
-export default ProductDetails;
+}

@@ -30,7 +30,7 @@ const PromoBanner = () => {
             whileTap={{ scale: 0.95 }}
           >
             <Link
-              to="/collection"
+              to="/AllProducts"
               className="inline-block mt-8 bg-white text-black px-8 py-3 rounded-md font-semibold"
             >
               Shop Now

@@ -33,28 +33,30 @@ const navigate = useNavigate();
       {/* Links */}
       <ul className="flex gap-6">
         <li
-          className={linkClass("home")}
-          onClick={() => setActive("home")}
-        >
+          className={linkClass("home")}>
+         <Link to="/" onClick={() => setActive("home")}>
           Home
+          </Link>
         </li>
         <li
-          className={linkClass("products")}
-          onClick={() => setActive("products")}
+          className={linkClass("products")}>
+         <Link to="/AllProducts" onClick={() => setActive("products")}
         >
           Products
-        </li>
+          </Link>
+        </li> 
          <li
-          className={linkClass("new arrivals")}
-          onClick={() => setActive("new arrivals")}
+          className={linkClass("new arrivals")}>
+         <Link to={"/NewArrivals"} onClick={() => setActive("new arrivals")}
         >
           New Arrivals
+          </Link>
         </li>
         <li
-          className={linkClass("/about")}
-          onClick={() => setActive("/about")}
-        >
+          className={linkClass("/about")}>
+         <Link to ="/about" onClick={() => setActive("/about")}>
           About
+          </Link>
         </li>
       </ul>
 {/*Cart Icon */ }

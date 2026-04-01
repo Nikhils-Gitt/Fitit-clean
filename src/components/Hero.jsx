@@ -36,7 +36,7 @@ const Hero = () => {
         {/* Buttons */}
         <div className="mt-10 flex gap-5">
           <Link
-            to="/"
+            to="/AllProducts"
             className="bg-white text-black px-8 py-3 rounded-full font-semibold hover:bg-gray-200 transition"
           >
             Shop Now
